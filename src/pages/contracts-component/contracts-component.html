@@ -1,6 +1,4 @@
-@for( c of contractList;track c){
-  <p>{{c.numeroContrat}}</p>
-
-}
-
-
+<div class="p-6">
+  <h2 class="text-2xl font-bold mb-4">Liste des Contrats</h2>
+  <app-generic-table [data]="contractList()" [columns]="columns" (view)="onView($event)"></app-generic-table>
+</div>

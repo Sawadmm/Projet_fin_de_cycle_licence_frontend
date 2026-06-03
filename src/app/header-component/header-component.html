@@ -1,10 +1,13 @@
-<ul>
-  <li routerLink="home">Acceuil</li>
-  <li routerLink="markets">Marchés</li>
-  <li routerLink="contracts">Contrats</li>
-  <li routerLink="users">Compte</li>
-  <li routerLink="entreprises">Entreprises</li>
-  <li routerLink="dossiers">Dossiers</li>
-
-
-</ul>
+<!-- Header -->
+<header class="flex flex-col md:flex-row md:items-center justify-between p-6 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 gap-4">
+  <div>
+    <h1 class="text-3xl font-black tracking-tight">Tableau de Bord</h1>
+    <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Vue d'ensemble et suivi des indicateurs clés de vos chantiers.</p>
+  </div>
+  <div class="flex items-center gap-3">
+    <button class="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+      <span class="material-symbols-outlined text-lg">download</span>
+      <span>Exporter CSV</span>
+    </button>
+  </div>
+</header>

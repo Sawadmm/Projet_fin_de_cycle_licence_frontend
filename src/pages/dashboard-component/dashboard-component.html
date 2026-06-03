@@ -1,0 +1,82 @@
+<div class="p-6 space-y-6">
+  <!-- Summary KPI Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start">
+        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Marchés</p>
+        <span class="material-symbols-outlined text-slate-400">inventory_2</span>
+      </div>
+      <p class="text-2xl font-bold tracking-tight">{{ totalMarkets() }}</p>
+      <p class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+        <span class="material-symbols-outlined text-xs">arrow_upward</span> +5% <span class="text-slate-400 font-normal">vs mois dernier</span>
+      </p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start">
+        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Contrats</p>
+        <span class="material-symbols-outlined text-primary">description</span>
+      </div>
+      <p class="text-2xl font-bold tracking-tight">{{ totalContracts() }}</p>
+      <p class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+        <span class="material-symbols-outlined text-xs">arrow_upward</span> +2% <span class="text-slate-400 font-normal">vs mois dernier</span>
+      </p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start">
+        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Entreprises</p>
+        <span class="material-symbols-outlined text-amber-500">business</span>
+      </div>
+      <p class="text-2xl font-bold tracking-tight">{{ totalEntreprises() }}</p>
+      <p class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+        <span class="material-symbols-outlined text-xs">arrow_upward</span> +3 <span class="text-slate-400 font-normal">nouvelles ce mois</span>
+      </p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start">
+        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Budget Total</p>
+        <span class="material-symbols-outlined text-slate-400">payments</span>
+      </div>
+      <p class="text-2xl font-bold tracking-tight">{{ totalBudget() | currency:'XOF':'symbol':'1.0-0' }}</p>
+      <p class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+        <span class="material-symbols-outlined text-xs">arrow_upward</span> +12% <span class="text-slate-400 font-normal">vs mois dernier</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Content -->
+  <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+    <!-- Recent Projects Table -->
+    <div class="xl:col-span-2 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">Projets Récents</h3>
+        <button class="text-primary text-sm font-semibold hover:underline" routerLink="/markets">Voir tout</button>
+      </div>
+      <app-generic-table [data]="marketList().slice(0, 5)" [columns]="columns" (view)="onViewMarket($event)"></app-generic-table>
+    </div>
+
+    <!-- Stats or Activity Feed -->
+    <div class="space-y-4">
+      <h3 class="text-lg font-bold">Dossiers Récents</h3>
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+        @for (dossier of dossierList().slice(0, 3); track dossier.id) {
+          <div class="flex gap-3 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 p-1 rounded transition-colors" (click)="onViewDossier(dossier)">
+            <div class="w-8 h-8 rounded bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-slate-500 text-lg">description</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold truncate">{{ dossier.intitule }}</p>
+              <p class="text-xs text-slate-500 truncate">{{ dossier.nomFichier }}</p>
+              <p class="text-[10px] text-slate-400 mt-1">{{ dossier.dateUpload | date:'dd/MM/yyyy' }}</p>
+            </div>
+          </div>
+        }
+        @if (dossierList().length === 0) {
+          <p class="text-sm text-slate-500 text-center py-4">Aucun dossier récent</p>
+        }
+        <button class="w-full text-center py-2 text-primary text-sm font-semibold hover:underline border-t border-slate-100 dark:border-slate-800 mt-2" routerLink="/dossiers">
+          Voir tous les dossiers
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

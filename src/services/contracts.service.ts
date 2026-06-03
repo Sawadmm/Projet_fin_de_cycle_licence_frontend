@@ -1,17 +1,21 @@
 import { Injectable } from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Contract } from '../models/contract.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ContractsService {
-  constructor(private http:HttpClient) {
+  private apiUrl = "http://localhost:8080/contracts";
 
+  constructor(private http: HttpClient) {}
+
+  getContracts(): Observable<Contract[]> {
+    return this.http.get<Contract[]>(this.apiUrl);
   }
-  getContracts(){
-    return this.http.get( "http://localhost:8080/contracts");
-  }
-  getOneContracts(idContracts:number){
-    return this.http.get("http://localhost:8080/contracts/"+ idContracts)
+
+  getOneContract(id: number): Observable<Contract> {
+    return this.http.get<Contract>(`${this.apiUrl}/${id}`);
   }
 }

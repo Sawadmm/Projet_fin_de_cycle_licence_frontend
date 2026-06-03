@@ -1,1 +1,4 @@
-<p>entreprises-component works!</p>
+<div class="p-6">
+  <h2 class="text-2xl font-bold mb-4">Liste des Entreprises</h2>
+  <app-generic-table [data]="entrepriseList()" [columns]="columns" (view)="onView($event)"></app-generic-table>
+</div>

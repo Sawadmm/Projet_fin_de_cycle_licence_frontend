@@ -1,12 +1,27 @@
-
-@for( d of dossierList();track d){
-  <div class="mb-4 p-8">
-    <p-card header="Dosssier">
-      <p class="m-0">
-        {{
-          d.intitule
-        }}
-      </p>
-    </p-card>
+<div class="p-6">
+  <h2 class="text-2xl font-bold mb-4">Gestion des Dossiers</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    @for( d of dossierList(); track d.id){
+      <p-card [header]="d.intitule" styleClass="h-full shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-2 text-slate-600">
+            <span class="material-symbols-outlined text-xl">description</span>
+            <span class="text-sm font-medium">{{ d.nomFichier }}</span>
+          </div>
+          <div class="flex justify-between items-center text-xs text-slate-500">
+            <span>Type: {{ d.typeFichier }}</span>
+            <span>Upload: {{ d.dateUpload | date:'dd/MM/yyyy' }}</span>
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-100 flex justify-end gap-2">
+            <button (click)="onView(d)" class="p-2 hover:bg-slate-100 rounded text-slate-500">
+              <span class="material-symbols-outlined">visibility</span>
+            </button>
+            <a [href]="d.url" target="_blank" class="p-2 hover:bg-slate-100 rounded text-primary">
+              <span class="material-symbols-outlined">download</span>
+            </a>
+          </div>
+        </div>
+      </p-card>
+    }
   </div>
-}
+</div>

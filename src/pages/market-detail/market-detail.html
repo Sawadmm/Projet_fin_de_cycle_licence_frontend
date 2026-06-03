@@ -1,0 +1,104 @@
+<div class="p-6">
+  <div class="flex items-center gap-4 mb-6">
+    <a routerLink="/markets" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors text-slate-500">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </a>
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Détails du Marché</h1>
+      <p class="text-slate-500 text-sm">Consulter les informations détaillées du marché sélectionné</p>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="flex justify-center py-12">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+    </div>
+  } @else if (market()) {
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Main Info -->
+      <div class="lg:col-span-2 space-y-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex justify-between items-start mb-6">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase mb-2 inline-block">
+                {{ market()?.typeMarket }}
+              </span>
+              <h2 class="text-xl font-bold text-slate-900 dark:text-white">{{ market()?.objet }}</h2>
+            </div>
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 text-sm font-bold border border-amber-100 dark:border-amber-800">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              {{ market()?.status }}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+            <div>
+              <p class="text-xs text-slate-500 uppercase font-bold mb-1">Numéro de Marché</p>
+              <p class="text-sm font-semibold text-slate-900 dark:text-white">{{ market()?.numeroMarket }}</p>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 uppercase font-bold mb-1">Montant</p>
+              <p class="text-sm font-semibold text-slate-900 dark:text-white">{{ market()?.montant | currency:'XOF':'symbol':'1.0-0' }}</p>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 uppercase font-bold mb-1">Date d'Approbation</p>
+              <p class="text-sm font-semibold text-slate-900 dark:text-white">{{ market()?.dateApprobation || 'N/A' }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Description & Détails</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+            Ce marché concerne {{ market()?.objet }}. Il a été approuvé le {{ market()?.dateApprobation || 'à une date non spécifiée' }}.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sidebar Info -->
+      <div class="space-y-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase mb-4">Intervenants</h3>
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+                <span class="material-symbols-outlined">person</span>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500 font-medium">PRM</p>
+                <p class="text-sm font-bold text-slate-900 dark:text-white">{{ market()?.planAnnuelPassation?.prm?.firstName }} {{ market()?.planAnnuelPassation?.prm?.lastName }}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+                <span class="material-symbols-outlined">corporate_fare</span>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500 font-medium">Année Plan</p>
+                <p class="text-sm font-bold text-slate-900 dark:text-white">{{ market()?.planAnnuelPassation?.annee || 'N/A' }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase mb-4">Progression</h3>
+          <div class="flex items-center gap-4">
+            <div class="flex-1 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div class="bg-primary h-full rounded-full" [style.width.%]="45"></div>
+            </div>
+            <span class="text-sm font-bold text-slate-900 dark:text-white">45%</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-2 italic">Estimation basée sur l'exécution</p>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="bg-red-50 text-red-600 p-6 rounded-2xl border border-red-100 text-center">
+      <span class="material-symbols-outlined text-4xl mb-2">error</span>
+      <p class="font-bold">Marché non trouvé</p>
+      <p class="text-sm">Le marché que vous recherchez n'existe pas ou a été supprimé.</p>
+      <a routerLink="/markets" class="mt-4 inline-block px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-bold">Retour aux marchés</a>
+    </div>
+  }
+</div>

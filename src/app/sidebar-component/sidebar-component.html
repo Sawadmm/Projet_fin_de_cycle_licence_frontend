@@ -1,0 +1,57 @@
+<!-- SideNavBar -->
+<aside class="w-64 flex-shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between p-4 h-full">
+  <div class="flex flex-col gap-8">
+    <!-- Logo/Brand -->
+    <div class="flex gap-3 items-center px-2">
+      <div class="bg-primary/10 rounded-lg p-2 flex items-center justify-center">
+        <span class="material-symbols-outlined text-primary text-2xl">construction</span>
+      </div>
+      <div class="flex flex-col">
+        <h1 class="text-slate-900 dark:text-white text-sm font-bold leading-tight">Gestion de marchés</h1>
+        <p class="text-slate-500 dark:text-slate-400 text-xs font-medium">Plateforme EMPPF</p>
+      </div>
+    </div>
+    <!-- Navigation Links -->
+    <nav class="flex flex-col gap-1">
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" routerLink="/dashboard" routerLinkActive="bg-primary/10 text-primary">
+        <span class="material-symbols-outlined text-lg">dashboard</span>
+        <p class="text-sm font-semibold">Dashboard</p>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" routerLink="/markets" routerLinkActive="bg-primary/10 text-primary">
+        <span class="material-symbols-outlined text-lg">storefront</span>
+        <p class="text-sm font-semibold">Marchés</p>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" routerLink="/contracts" routerLinkActive="bg-primary/10 text-primary">
+        <span class="material-symbols-outlined text-lg">description</span>
+        <p class="text-sm font-semibold">Contrats</p>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" routerLink="/entreprises" routerLinkActive="bg-primary/10 text-primary">
+        <span class="material-symbols-outlined text-lg">business</span>
+        <p class="text-sm font-semibold">Entreprises</p>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" routerLink="/dossiers" routerLinkActive="bg-primary/10 text-primary">
+        <span class="material-symbols-outlined text-lg">folder</span>
+        <p class="text-sm font-semibold">Dossiers</p>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" routerLink="/users" routerLinkActive="bg-primary/10 text-primary">
+        <span class="material-symbols-outlined text-lg">group</span>
+        <p class="text-sm font-semibold">Utilisateurs</p>
+      </a>
+    </nav>
+  </div>
+  <!-- Sidebar Footer -->
+  <div class="flex flex-col gap-4">
+    <button class="w-full bg-primary text-white py-2.5 rounded-lg font-bold text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+      <span class="material-symbols-outlined text-sm">add</span>
+      <span>Nouveau Projet</span>
+    </button>
+    <div class="flex items-center gap-3 px-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+      <div class="w-8 h-8 rounded-full bg-slate-200 bg-cover bg-center" data-alt="Photo de profil utilisateur" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAXyPyvQ8X2T8CH94HPw8gd4XuGFhYiZhTDXIRWvUZS_hSvEgYEINKYc2U5ge0rtHa0Q84oZVr1iBhLYKd7D3wh1UQq74CXS8lvHXV0UeSxKXNq1td42j6veI7nXWZBNlh1Nbl0b8fARI2mhivvBR7EukayXfCqUqh9st-Y_rZvU4G9g9wzPff1ubkBFulyB4MUPTEuFkB9zxTixUYWTEboCYkIBQ1Llh7JsrmSQRDc99VeSPPA0wfck93uMoH6UanNTKdZ31cAfZU')"></div>
+      <div class="flex-1 min-w-0">
+        <p class="text-xs font-bold truncate">Jean Dupont</p>
+        <p class="text-[10px] text-slate-500 truncate">Chef de Projet</p>
+      </div>
+      <span class="material-symbols-outlined text-slate-400 text-sm cursor-pointer hover:text-primary">logout</span>
+    </div>
+  </div>
+</aside>

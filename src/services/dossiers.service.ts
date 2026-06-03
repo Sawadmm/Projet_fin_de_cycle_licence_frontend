@@ -1,17 +1,21 @@
 import { Injectable } from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Dossier } from '../models/dossier.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class DossiersService {
-  constructor(private http:HttpClient) {
+  private apiUrl = "http://localhost:8080/dossiers";
 
+  constructor(private http: HttpClient) {}
+
+  getDossiers(): Observable<Dossier[]> {
+    return this.http.get<Dossier[]>(this.apiUrl);
   }
-  getDossiers(){
-    return this.http.get( "http://localhost:8080/dossiers");
-  }
-  getOneDossiers(idDossiers:number){
-    return this.http.get("http://localhost:8080/dossiers/"+ idDossiers)
+
+  getOneDossier(id: number): Observable<Dossier> {
+    return this.http.get<Dossier>(`${this.apiUrl}/${id}`);
   }
 }

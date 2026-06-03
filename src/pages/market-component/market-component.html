@@ -1,5 +1,4 @@
-@for( m of marketList;track m){
-  <p>{{m.numeroMarket}}</p>
-
-}
-
+<div class="p-6">
+  <h2 class="text-2xl font-bold mb-4">Liste des Marchés</h2>
+  <app-generic-table [data]="marketList()" [columns]="columns" (view)="onView($event)"></app-generic-table>
+</div>

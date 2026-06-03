@@ -1,33 +1,34 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { UsersService } from '../../services/users.service';
-import { FloatLabelModule } from 'primeng/floatlabel';
-import { FormsModule } from '@angular/forms';
-import { InputTextModule } from 'primeng/inputtext';
+import { User } from '../../models/user.model';
+import { CommonModule } from '@angular/common';
+import { GenericTableComponent, TableColumn } from '../../app/shared/generic-table/generic-table';
 
 @Component({
   selector: 'app-users-component',
   standalone: true,
   imports: [
-    FloatLabelModule,   // ← FloatLabel → FloatLabelModule
-    FormsModule,        // ← était importé mais pas dans imports[]
-    InputTextModule     // ← nécessaire pour pInputText
+    CommonModule,
+    GenericTableComponent
   ],
   templateUrl: './users-component.html',
   styleUrl: './users-component.scss',
 })
 export class UsersComponent implements OnInit {
+  userList = signal<User[]>([]);
 
-  value: string = '';  // ← string simple, pas importé depuis primeng
+  columns: TableColumn[] = [
+    { header: 'Utilisateur', field: 'firstName', type: 'combined', subField: 'email' },
+    { header: 'Rôle', field: 'role' },
+    { header: 'Statut', field: 'actif', type: 'boolean-status' },
+    { header: 'Actions', field: '', type: 'actions' },
+  ];
 
   constructor(private usersService: UsersService) {}
 
   ngOnInit(): void {
     this.usersService.getUsers().subscribe((data) => {
-      console.log(data);
-    });
-
-    this.usersService.getoneUsers(1).subscribe((data) => {
-      console.log(data);
+      this.userList.set(data);
     });
   }
 }

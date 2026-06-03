@@ -1,0 +1,299 @@
+<div class="p-6 space-y-6">
+  <!-- Summary KPI Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start">
+        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Projets</p>
+        <span class="material-symbols-outlined text-slate-400">inventory_2</span>
+      </div>
+      <p class="text-2xl font-bold tracking-tight">124</p>
+      <p class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+        <span class="material-symbols-outlined text-xs">arrow_upward</span> +5% <span class="text-slate-400 font-normal">vs mois dernier</span>
+      </p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start">
+        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Projets Actifs</p>
+        <span class="material-symbols-outlined text-primary">play_circle</span>
+      </div>
+      <p class="text-2xl font-bold tracking-tight">85</p>
+      <p class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+        <span class="material-symbols-outlined text-xs">arrow_upward</span> +2% <span class="text-slate-400 font-normal">vs mois dernier</span>
+      </p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start">
+        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Projets Retardés</p>
+        <span class="material-symbols-outlined text-red-500">warning</span>
+      </div>
+      <p class="text-2xl font-bold tracking-tight">12</p>
+      <p class="text-red-600 text-xs font-bold flex items-center gap-1">
+        <span class="material-symbols-outlined text-xs">arrow_downward</span> -1% <span class="text-slate-400 font-normal">vs mois dernier</span>
+      </p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start">
+        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Budget Total</p>
+        <span class="material-symbols-outlined text-slate-400">payments</span>
+      </div>
+      <p class="text-2xl font-bold tracking-tight">4.2M €</p>
+      <p class="text-emerald-600 text-xs font-bold flex items-center gap-1">
+        <span class="material-symbols-outlined text-xs">arrow_upward</span> +12% <span class="text-slate-400 font-normal">vs mois dernier</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Filters & Search -->
+  <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+    <div class="flex flex-col lg:flex-row gap-4">
+      <div class="flex-1 relative">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+        <input class="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-primary text-sm" placeholder="Rechercher un projet par nom ou référence..." type="text"/>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button class="flex items-center gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-800 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-700">
+          <span>Statut: Tous</span>
+          <span class="material-symbols-outlined text-sm">expand_more</span>
+        </button>
+        <button class="flex items-center gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-800 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-700">
+          <span>Région: Toutes</span>
+          <span class="material-symbols-outlined text-sm">expand_more</span>
+        </button>
+        <button class="flex items-center gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-800 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-700">
+          <span>Type: Résidentiel</span>
+          <span class="material-symbols-outlined text-sm">expand_more</span>
+        </button>
+        <button class="flex items-center gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-800 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-700">
+          <span>Date: Cette année</span>
+          <span class="material-symbols-outlined text-sm">date_range</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Projects Table -->
+  <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+            <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Nom du Projet</th>
+            <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Référence</th>
+            <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Type</th>
+            <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Statut</th>
+            <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider w-40">Avancement Physique</th>
+            <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider w-40">Exécution Financière</th>
+            <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+          <!-- Row 1 -->
+          <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+            <td class="px-6 py-4">
+              <div class="flex flex-col">
+                <span class="text-sm font-bold text-slate-900 dark:text-white">Résidence Les Pins</span>
+                <span class="text-xs text-slate-500">Bordeaux, France</span>
+              </div>
+            </td>
+            <td class="px-6 py-4 text-sm font-medium text-slate-600 dark:text-slate-400">PRJ-2024-001</td>
+            <td class="px-6 py-4">
+              <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300">RÉSIDENTIEL</span>
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 text-xs font-bold w-fit border border-amber-100 dark:border-amber-800">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                En cours
+              </div>
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-[10px] font-bold">
+                  <span>65%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="bg-primary h-full rounded-full" style="width: 65%;"></div>
+                </div>
+              </div>
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-[10px] font-bold">
+                  <span>42%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="bg-slate-400 h-full rounded-full" style="width: 42%;"></div>
+                </div>
+              </div>
+            </td>
+            <td class="px-6 py-4 text-right">
+              <button class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors text-slate-400 hover:text-primary">
+                <span class="material-symbols-outlined text-lg">visibility</span>
+              </button>
+              <button class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors text-slate-400 hover:text-slate-900 dark:hover:text-white ml-2">
+                <span class="material-symbols-outlined text-lg">more_vert</span>
+              </button>
+            </td>
+          </tr>
+          <!-- Row 2 -->
+          <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+            <td class="px-6 py-4">
+              <div class="flex flex-col">
+                <span class="text-sm font-bold text-slate-900 dark:text-white">Eco-Quartier Central</span>
+                <span class="text-xs text-slate-500">Lyon, France</span>
+              </div>
+            </td>
+            <td class="px-6 py-4 text-sm font-medium text-slate-600 dark:text-slate-400">PRJ-2023-045</td>
+            <td class="px-6 py-4">
+              <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300">INFRASTRUCTURE</span>
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold w-fit border border-emerald-100 dark:border-emerald-800">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Terminé
+              </div>
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-[10px] font-bold">
+                  <span>100%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="bg-emerald-500 h-full rounded-full" style="width: 100%;"></div>
+                </div>
+              </div>
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-[10px] font-bold">
+                  <span>98%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="bg-slate-400 h-full rounded-full" style="width: 98%;"></div>
+                </div>
+              </div>
+            </td>
+            <td class="px-6 py-4 text-right">
+              <button class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors text-slate-400 hover:text-primary">
+                <span class="material-symbols-outlined text-lg">visibility</span>
+              </button>
+              <button class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors text-slate-400 hover:text-slate-900 dark:hover:text-white ml-2">
+                <span class="material-symbols-outlined text-lg">more_vert</span>
+              </button>
+            </td>
+          </tr>
+          <!-- Row 3 -->
+          <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors border-l-4 border-l-red-500">
+            <td class="px-6 py-4">
+              <div class="flex flex-col">
+                <span class="text-sm font-bold text-slate-900 dark:text-white">Pont de la Concorde</span>
+                <span class="text-xs text-slate-500">Paris, France</span>
+              </div>
+            </td>
+            <td class="px-6 py-4 text-sm font-medium text-slate-600 dark:text-slate-400">PRJ-2024-012</td>
+            <td class="px-6 py-4">
+              <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300">INFRASTRUCTURE</span>
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-xs font-bold w-fit border border-red-100 dark:border-red-800">
+                <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                Retardé
+              </div>
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-[10px] font-bold">
+                  <span>15%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="bg-red-500 h-full rounded-full" style="width: 15%;"></div>
+                </div>
+              </div>
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-[10px] font-bold">
+                  <span>30%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="bg-slate-400 h-full rounded-full" style="width: 30%;"></div>
+                </div>
+              </div>
+            </td>
+            <td class="px-6 py-4 text-right">
+              <button class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors text-slate-400 hover:text-primary">
+                <span class="material-symbols-outlined text-lg">visibility</span>
+              </button>
+              <button class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors text-slate-400 hover:text-slate-900 dark:hover:text-white ml-2">
+                <span class="material-symbols-outlined text-lg">more_vert</span>
+              </button>
+            </td>
+          </tr>
+          <!-- Row 4 -->
+          <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+            <td class="px-6 py-4">
+              <div class="flex flex-col">
+                <span class="text-sm font-bold text-slate-900 dark:text-white">Centre Commercial Azur</span>
+                <span class="text-xs text-slate-500">Nice, France</span>
+              </div>
+            </td>
+            <td class="px-6 py-4 text-sm font-medium text-slate-600 dark:text-slate-400">PRJ-2024-008</td>
+            <td class="px-6 py-4">
+              <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300">COMMERCIAL</span>
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 text-xs font-bold w-fit border border-amber-100 dark:border-amber-800">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                En cours
+              </div>
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-[10px] font-bold">
+                  <span>48%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="bg-primary h-full rounded-full" style="width: 48%;"></div>
+                </div>
+              </div>
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-[10px] font-bold">
+                  <span>55%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="bg-slate-400 h-full rounded-full" style="width: 55%;"></div>
+                </div>
+              </div>
+            </td>
+            <td class="px-6 py-4 text-right">
+              <button class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors text-slate-400 hover:text-primary">
+                <span class="material-symbols-outlined text-lg">visibility</span>
+              </button>
+              <button class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors text-slate-400 hover:text-slate-900 dark:hover:text-white ml-2">
+                <span class="material-symbols-outlined text-lg">more_vert</span>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- Pagination -->
+    <div class="flex items-center justify-between px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800">
+      <span class="text-xs text-slate-500 font-medium tracking-wide uppercase">Affichage 1 - 4 de 124 projets</span>
+      <div class="flex gap-1">
+        <button class="p-2 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-400 hover:text-slate-900 dark:hover:text-white disabled:opacity-50" disabled="">
+          <span class="material-symbols-outlined text-sm">chevron_left</span>
+        </button>
+        <button class="w-8 h-8 rounded bg-primary text-white text-xs font-bold">1</button>
+        <button class="w-8 h-8 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">2</button>
+        <button class="w-8 h-8 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">3</button>
+        <span class="w-8 h-8 flex items-center justify-center text-slate-400">...</span>
+        <button class="w-8 h-8 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">31</button>
+        <button class="p-2 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          <span class="material-symbols-outlined text-sm">chevron_right</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
